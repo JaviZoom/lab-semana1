@@ -1,5 +1,5 @@
 # Lab Semana 1 - <nombre del dataset>
- - Persona A: <Javier Zúñiga>- Persona B: <nombre>- Dataset: <link>- Tarea: <regresion | clasificacion>   Variable objetivo: <columna>
+ - Persona A: <Javier Zúñiga>- Persona B: <Jonatan Buenaño>- Dataset: <link>- Tarea: <regresion | clasificacion>   Variable objetivo: <columna>
  
 ## Como correr
  
@@ -8,6 +8,6 @@
     uv run python main.py
  
 ## Hallazgos
- asd
+
 
 ## Decisiones de limpieza
