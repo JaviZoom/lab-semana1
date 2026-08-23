@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 
-
 NOMBRES_COLUMNAS = [
     "age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
     "thalach", "exang", "oldpeak", "slope", "ca", "thal", "num"
@@ -9,7 +8,12 @@ NOMBRES_COLUMNAS = [
 
 
 def cargar(url, na_values=None):
-    return pd.read_csv(url, names=NOMBRES_COLUMNAS, na_values=na_values)
+    return pd.read_csv(
+    url,
+    names=NOMBRES_COLUMNAS,
+    header=None,
+    na_values=na_values
+    )
 
 
 def reporte_nulos(df):
@@ -26,7 +30,7 @@ def limpiar(df):
     df = df.drop_duplicates()
 
     # Limpiar columnas de texto
-    columnas_texto = df.select_dtypes(include="object").columns
+    columnas_texto = df.select_dtypes(include="str").columns
 
     for columna in columnas_texto:
         df[columna] = df[columna].str.strip().str.lower()
@@ -53,13 +57,12 @@ def limpiar(df):
 def guardar(df, ruta):
     df.to_parquet(ruta, index=False)
 
-
 if __name__ == "__main__":
     url = "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data"
 
     df = cargar(
         url,
-        na_values=["?", -200]
+        na_values=["?"]
     )
 
     print("Reporte de nulos antes de limpiar:")

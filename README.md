@@ -15,8 +15,9 @@ uv run python src/carga.py
 ```
 
 ## Hallazgos
+- (A) El dataset de Cleveland tiene 303 registros y 14 columnas. Al revisarlo, encontramos que el principal problema de calidad está en algunos valores faltantes, representados por ?, en las columnas ca y thal. Por eso los convertimos a NaN desde la carga, lo que nos permite contarlos y tratarlos después durante la limpieza. Como son pocos casos en comparación con el total de registros, decidimos imputar esos valores en lugar de eliminar filas completas.
 
-## Pregunta de investigación 1 (respondan en el README):
+## Pregunta de investigación 1:
 
 ¿por qué uv sync puede reconstruir el entorno aunque .venv/ no esté versionado en el repositorio? ¿Qué archivo se
 lo permite y qué guarda exactamente ese archivo? Dos líneas bastan
