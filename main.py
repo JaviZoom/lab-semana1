@@ -1,13 +1,13 @@
 import matplotlib.pyplot as plt
 
 from src.analisis import recta_minimos_cuadrados, resumen_por_grupo, top_k
-from src.carga import cargar, limpiar, reporte_nulos
+from src.carga import VALORES_FALTANTES, cargar, limpiar, reporte_nulos
 
 URL = "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data"
 
 
 def main():
-    df_crudo = cargar(URL, na_values=["?"])
+    df_crudo = cargar(URL, na_values=VALORES_FALTANTES)
 
     print("Reporte de nulos del dataset crudo:")
     print(reporte_nulos(df_crudo))

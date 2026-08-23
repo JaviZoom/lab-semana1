@@ -5,6 +5,8 @@ NOMBRES_COLUMNAS = [
     "age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
     "thalach", "exang", "oldpeak", "slope", "ca", "thal", "num"
 ]
+VALORES_FALTANTES = ["?", -200, "unknown"]
+COLUMNAS_CATEGORICAS = ["sex", "cp", "fbs", "restecg", "exang", "slope", "thal"]
 
 
 def cargar(url, na_values=None):
@@ -12,7 +14,8 @@ def cargar(url, na_values=None):
     url,
     names=NOMBRES_COLUMNAS,
     header=None,
-    na_values=na_values
+        na_values=na_values,
+        dtype={columna: "string" for columna in COLUMNAS_CATEGORICAS}
     )
 
 
@@ -62,7 +65,7 @@ if __name__ == "__main__":
 
     df = cargar(
         url,
-        na_values=["?"]
+        na_values=VALORES_FALTANTES
     )
 
     print("Reporte de nulos antes de limpiar:")
