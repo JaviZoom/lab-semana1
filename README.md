@@ -18,6 +18,8 @@
 
 - (B) Al comparar las categorías de la variable num, se observan diferencias en varias variables numéricas. Esto puede indicar que existen patrones relacionados con la presencia de enfermedad cardíaca.
 
+- (A+B) En el gráfico y en la recta de mínimos cuadrados que generamos en main.py se observa una tendencia ligeramente positiva entre la edad y el colesterol. La pendiente es de aproximadamente 1.2, lo que indica que, en este dataset, el colesterol tiende a aumentar cerca de 1.2 unidades por cada año adicional de edad. Esta es una relación descriptiva de los datos y no significa necesariamente que la edad sea la causa directa del aumento del colesterol.
+
 ## Pregunta de investigación 1:
 
 ¿por qué uv sync puede reconstruir el entorno aunque .venv/ no esté versionado en el repositorio? ¿Qué archivo se
