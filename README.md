@@ -4,18 +4,19 @@
 - Persona B: Jonatan Buenaño
 - Dataset: [Heart Disease - UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/45/heart+disease)
 - Tarea: clasificación
-- Variable objetivo: `num`
+- Variable objetivo: num
 
 ## Cómo correr
 
-```text
-uv sync
-uv run pytest -q
-uv run python src/carga.py
-```
+    uv sync
+    uv run pytest -q
+    uv run python main.py
 
 ## Hallazgos
+
 - (A) El dataset de Cleveland tiene 303 registros y 14 columnas. Al revisarlo, encontramos que el principal problema de calidad está en algunos valores faltantes, representados por ?, en las columnas ca y thal. Por eso los convertimos a NaN desde la carga, lo que nos permite contarlos y tratarlos después durante la limpieza. Como son pocos casos en comparación con el total de registros, decidimos imputar esos valores en lugar de eliminar filas completas.
+
+- (B) Al comparar las categorías de la variable num, se observan diferencias en varias variables numéricas. Esto puede indicar que existen patrones relacionados con la presencia de enfermedad cardíaca.
 
 ## Pregunta de investigación 1:
 
@@ -23,6 +24,12 @@ uv run python src/carga.py
 lo permite y qué guarda exactamente ese archivo? Dos líneas bastan
 
   - uv sync puede reconstruir el entorno aunque .venv no esté versionado porque uv.lock registra las versiones exactas y las fuentes de las dependencias. pyproject.toml declara las dependencias del proyecto y uv.lock fija la resolución reproducible.
+
+## Pregunta de investigación 2:
+
+¿qué diferencia hay entre correr pytest a secas y uv run pytest? Pista: tiene que ver con cuál Python y cuál entorno terminan ejecutando las pruebas, y con qué pasa si alguien no activó el entorno virtual
+
+   - La diferencia depende del entorno desde el que se ejecuta el comando. pytest a secas busca el ejecutable en el PATH: si el entorno virtual está activado, usa sus dependencias; si no, puede usar una instalación global, otra versión de Python o no encontrar el comando. En cambio, uv run pytest ejecuta las pruebas dentro del entorno del proyecto y con las dependencias declaradas, aunque el entorno virtual no haya sido activado. Por eso uv run hace la ejecución más reproducible entre usuarios.
 
 ## Decisiones de limpieza
 
