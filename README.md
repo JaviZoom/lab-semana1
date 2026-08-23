@@ -14,7 +14,7 @@
 
 ## Hallazgos
 
-- (A) El dataset de Cleveland tiene 303 registros y 14 columnas. Al revisarlo, encontramos seis valores faltantes, todos representados por `?`: cuatro aparecen en `ca` (1.32%) y dos en `thal` (0.66%). No encontramos valores codificados como `-200` ni como `unknown`. Por eso convertimos los códigos contemplados a `NaN` desde la carga, lo que nos permite contar los faltantes y tratarlos después durante la limpieza. Como el porcentaje es bajo, decidimos imputarlos en lugar de eliminar filas completas.
+- (A) El dataset de Cleveland tiene 303 registros y 14 columnas. Al revisarlo, encontramos seis valores faltantes, todos representados por ?: cuatro aparecen en ca y dos en thal. No encontramos valores codificados como -200 ni como unknown. Por eso convertimos los códigos contemplados a NaN desde la carga, lo que nos permite contar los faltantes y tratarlos después durante la limpieza. Como el porcentaje es bajo, decidimos imputarlos en lugar de eliminar filas completas.
 
 - (B) Al comparar las categorías de la variable num, se observan diferencias en varias variables numéricas. Esto puede indicar que existen patrones relacionados con la presencia de enfermedad cardíaca.
 
@@ -37,10 +37,10 @@ lo permite y qué guarda exactamente ese archivo? Dos líneas bastan
 
 - Usamos la URL directa de processed.cleveland.data, ya que es el archivo que contiene los datos y está separado por comas, por lo que pandas puede leerlo directamente con pd.read_csv.
 - Como el archivo no incluye una fila de encabezados, añadimos manualmente los 14 nombres de columnas proporcionados por UCI: age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal y num.
-- Durante la lectura, indicamos que `?`, `-200` y `unknown` representan datos faltantes. En este archivo solo aparece `?`, concretamente en `ca`, que es una variable entera, y `thal`, que es una variable categórica. Pandas convierte esos códigos automáticamente en `NaN`.
+- Durante la lectura, indicamos que ?, -200 y unknown representan datos faltantes. En este archivo solo aparece ?, concretamente en ca, que es una variable entera, y thal, que es una variable categórica. Pandas convierte esos códigos automáticamente en NaN.
 - Antes de tratar los faltantes, reemplazamos los valores infinitos por NaN y eliminamos los registros duplicados.
 - En caso de encontrar columnas de texto, quitamos los espacios sobrantes y convertimos los valores a minúsculas para mantener un formato uniforme.
-- Si alguna columna tiene al menos un 80% de valores faltantes, la eliminamos porque conservarla aportaría muy poca información al análisis. En este dataset `ca` tiene 1.32% y `thal` 0.66%, por lo que ninguna columna alcanza ese límite.
-- Para los faltantes de las columnas numéricas usamos la mediana, porque no se ve tan afectada por valores extremos como la media. Esto se aplica a `ca`.
-- Para los faltantes de variables categóricas usamos la moda, es decir, el valor que aparece con mayor frecuencia. Esto se aplica a `thal`.
+- Si alguna columna tiene al menos un 80% de valores faltantes, la eliminamos porque conservarla aportaría muy poca información al análisis. En este dataset ca tiene 1.32% y thal 0.66%, por lo que ninguna columna alcanza ese límite.
+- Para los faltantes de las columnas numéricas usamos la mediana, porque no se ve tan afectada por valores extremos como la media. Esto se aplica a ca.
+- Para los faltantes de variables categóricas usamos la moda, es decir, el valor que aparece con mayor frecuencia. Esto se aplica a thal.
 - Al final reiniciamos el índice y guardamos los datos limpios en data/limpio.parquet.
