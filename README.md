@@ -26,12 +26,12 @@ lo permite y qué guarda exactamente ese archivo? Dos líneas bastan
 
 ## Decisiones de limpieza
 
-- La URL apunta directamente a `processed.cleveland.data`, un archivo separado por comas que puede leer `pd.read_csv`.
-- Como el archivo no contiene nombres de columnas, se añaden manualmente los 14 nombres definidos por UCI: `age`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, `thal` y `num`.
-- `?` y `-200` se convierten en valores faltantes durante la lectura mediante `na_values`.
-- Se reemplazan los infinitos por `NaN` y se eliminan los registros duplicados.
-- Las columnas de texto se limpian con `strip` y `lower` para homogeneizar sus valores.
-- Las columnas con al menos 80% de nulos se eliminan porque contienen muy poca información útil.
-- Los faltantes numéricos se imputan con la mediana, ya que es menos sensible a valores extremos que la media.
-- Los faltantes de texto se imputan con la moda, que representa el valor más frecuente.
-- Finalmente, se reinicia el índice y se guarda el resultado en `data/limpio.parquet`.
+- Usamos la URL directa de processed.cleveland.data, ya que es el archivo que contiene los datos y está separado por comas, por lo que pandas puede leerlo directamente con pd.read_csv.
+- Como el archivo no incluye una fila de encabezados, añadimos manualmente los 14 nombres de columnas proporcionados por UCI: age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal y num.
+- Durante la lectura, indicamos que el símbolo ? representa un dato faltante. De esta forma, pandas lo convierte automáticamente en NaN y luego podemos identificar esos valores en las columnas ca y thal.
+- Antes de tratar los faltantes, reemplazamos los valores infinitos por NaN y eliminamos los registros duplicados.
+- En caso de encontrar columnas de texto, quitamos los espacios sobrantes y convertimos los valores a minúsculas para mantener un formato uniforme.
+- Si alguna columna tiene al menos un 80% de valores faltantes, la eliminamos porque conservarla aportaría muy poca información al análisis.
+- Para los faltantes de las columnas numéricas usamos la mediana, porque no se ve tan afectada por valores extremos como la media.
+- Si hubiera faltantes en columnas de texto, los completaríamos con la moda, es decir, con el valor que aparece con mayor frecuencia.
+- Al final reiniciamos el índice y guardamos los datos limpios en data/limpio.parquet.
